@@ -1,0 +1,6 @@
+{
+  "name": "Social Media Content Manager",
+  "description": "A comprehensive, full-stack application to plan, create, preview, schedule, and analyze social media posts across various platforms with AI copywriting assistance.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

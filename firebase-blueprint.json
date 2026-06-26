@@ -1,0 +1,87 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile with role, subscription tier, and API call quotas.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "subscriptionTier": { "type": "string", "enum": ["Free", "Pro", "Enterprise"] },
+        "apiCallsLimit": { "type": "number" },
+        "apiCallsUsed": { "type": "number" },
+        "createdAt": { "type": "number" },
+        "role": { "type": "string", "enum": ["user", "admin"] }
+      },
+      "required": ["uid", "email", "displayName", "subscriptionTier", "apiCallsLimit", "apiCallsUsed", "createdAt", "role"]
+    },
+    "Post": {
+      "title": "Post",
+      "description": "A social media post slated for publishing or already published.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "caption": { "type": "string" },
+        "platforms": { "type": "array" },
+        "mediaUrl": { "type": "string" },
+        "scheduledTime": { "type": "string" },
+        "status": { "type": "string", "enum": ["Draft", "Scheduled", "Published"] },
+        "engagement": { "type": "object" },
+        "createdAt": { "type": "number" },
+        "aiAssisted": { "type": "boolean" }
+      },
+      "required": ["id", "userId", "caption", "platforms", "scheduledTime", "status", "createdAt"]
+    },
+    "ConnectedAccount": {
+      "title": "ConnectedAccount",
+      "description": "Social media channel connection details and credentials.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "platform": { "type": "string", "enum": ["X", "LinkedIn", "Instagram"] },
+        "username": { "type": "string" },
+        "handle": { "type": "string" },
+        "avatarUrl": { "type": "string" },
+        "followers": { "type": "number" },
+        "status": { "type": "string", "enum": ["Connected", "Disconnected"] },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["id", "userId", "platform", "username", "handle", "status", "createdAt"]
+    },
+    "APILog": {
+      "title": "APILog",
+      "description": "Usage logs for tracing server-side API proxies.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "userEmail": { "type": "string" },
+        "endpoint": { "type": "string" },
+        "timestamp": { "type": "number" }
+      },
+      "required": ["id", "userId", "userEmail", "endpoint", "timestamp"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "User settings and profiles."
+    },
+    "/posts/{postId}": {
+      "schema": "Post",
+      "description": "Authored social media post documents."
+    },
+    "/connectedAccounts/{accountId}": {
+      "schema": "ConnectedAccount",
+      "description": "Configured platforms and accounts synced to users."
+    },
+    "/apiLogs/{logId}": {
+      "schema": "APILog",
+      "description": "Transaction logs for API usage tracing."
+    }
+  }
+}
